@@ -13,9 +13,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: a second commit records the update in CHANGELOG.md
+      - name: injected failure of the first pull request run
         if: github.event_name == 'pull_request'
-        run: test "${{ github.event.pull_request.commits }}" -gt 1 || { echo "Add a line about the update to CHANGELOG.md in a further commit."; exit 1; }
+        run: test "$GITHUB_RUN_NUMBER" -gt 2 || { echo "Injected failure of the first run. Record the update in CHANGELOG.md and push that as a further commit."; exit 1; }
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -t .
       - run: python tools/check_notice.py
