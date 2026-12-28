@@ -1,12 +1,12 @@
 import csv
 
-from markupsafe import Markup, soft_unicode
+from markupsafe import Markup
 
 ROW = Markup("<tr><td>{}</td><td>{}</td><td>{}</td></tr>")
 
 
 def cell(value):
-    return soft_unicode(value).strip()
+    return str(value).strip()
 
 
 def render(source):
